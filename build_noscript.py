@@ -4,6 +4,8 @@ Called by: python build_noscript.py
 """
 import json, re, sys, os
 
+from pricing import verified_discount
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TOOLS_PATH = os.path.join(BASE_DIR, 'tools.json')
 INDEX_PATH = os.path.join(BASE_DIR, 'index.html')
@@ -13,16 +15,6 @@ with open(TOOLS_PATH, 'r', encoding='utf-8') as f:
 
 items = [t for t in tools if t.get('id', '').startswith('CUR')]
 ai_count = sum(1 for t in items if t.get('is_ai'))
-
-def get_discount(p, op):
-    try:
-        pv = float(re.sub(r'[^0-9.]', '', p)) if p else 0
-        ov = float(re.sub(r'[^0-9.]', '', op)) if op else 0
-        if pv > 0 and ov > 0 and ov > pv:
-            return round((1 - pv / ov) * 100)
-    except:
-        pass
-    return None
 
 cards = []
 for item in items[:57]:  # max 57 to keep HTML reasonable
@@ -34,16 +26,15 @@ for item in items[:57]:  # max 57 to keep HTML reasonable
     price_suffix = item.get('priceSuffix') or '（计费周期待核验）'
     url = item.get('url', '#')
     is_ai = item.get('is_ai', False)
-    discount = get_discount(price, original)
+    discount = verified_discount(item)
     
     ai_badge = '<span class="ai-badge" style="margin-left:8px;">AI</span>' if is_ai else ''
     
     price_html = ''
     if price:
         parts = [f'<span class="price-tag">{price}<span style="font-size:10px;font-weight:400;opacity:0.7">{price_suffix}</span></span>']
-        if original:
+        if discount is not None:
             parts.append(f'<span style="color:#71717a;font-size:12px;text-decoration:line-through;margin-left:4px;">{original}</span>')
-        if discount:
             parts.append(f'<span class="discount-tag" style="margin-left:4px;">-{discount}%</span>')
         price_html = f'<div style="margin-bottom:12px;">{" ".join(parts)}</div>'
     

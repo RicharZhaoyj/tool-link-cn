@@ -11,6 +11,8 @@ import html as html_lib
 import sys
 from datetime import datetime
 
+from pricing import verified_discount
+
 if sys.platform == "win32":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -58,17 +60,6 @@ def parse_price(price_str):
         return float(s)
     except ValueError:
         return None
-
-
-def calc_discount(price, original):
-    """计算折扣百分比（整数）。"""
-    p = parse_price(price)
-    o = parse_price(original)
-    if p is None or o is None or o <= 0:
-        return None
-    if p >= o:
-        return 0
-    return round((1 - p / o) * 100)
 
 
 def esc(s):
@@ -154,7 +145,7 @@ def build_html(tool, all_tools, affiliate_links):
     cat_en = tool.get("category_en", "")
     cta_url, growth_event, cta_label, affiliate_status = get_cta(tool, affiliate_links)
 
-    discount = calc_discount(price, original)
+    discount = verified_discount(tool)
 
     if pricing_model == "订阅":
         seo_title = f"{title} 价格与功能 {price}{price_suffix} | Link.cn"
@@ -188,9 +179,8 @@ def build_html(tool, all_tools, affiliate_links):
     price_display = ""
     if price:
         price_display = f'<span class="price-tag text-white text-lg font-black px-4 py-2 rounded-xl">{esc(price)}<span class="text-xs font-normal opacity-70 ml-1">{esc(price_suffix)}</span></span>'
-    if original and original != price:
+    if discount is not None:
         price_display += f'<span class="text-zinc-600 text-base line-through">{esc(original)}</span>'
-    if discount is not None and discount > 0:
         price_display += f'<span class="discount-tag text-xs font-bold px-2.5 py-1 rounded">-{discount}%</span>'
 
     # AI badge

@@ -9,6 +9,8 @@ import re
 import sys
 from datetime import datetime
 
+from pricing import verified_discount
+
 # Windows 终端 UTF-8 支持
 if sys.platform == 'win32':
     try:
@@ -54,19 +56,8 @@ def get_cta(tool, affiliate_links):
     return tool.get('url', ''), 'tool_click', '访问官网 →', 'direct'
 
 
-def get_discount(price, orig):
-    try:
-        p = float(re.sub(r'[^\d.]', '', str(price or '')))
-        o = float(re.sub(r'[^\d.]', '', str(orig or '')))
-        if o > 0:
-            return round((1 - p / o) * 100)
-    except Exception:
-        pass
-    return None
-
-
 def build_tool_card(tool, affiliate_links, index=0):
-    discount = get_discount(tool.get('price'), tool.get('originalPrice'))
+    discount = verified_discount(tool)
     ai_label = ''
     if tool.get('is_ai'):
         ai_label = (
@@ -90,11 +81,10 @@ def build_tool_card(tool, affiliate_links, index=0):
             f'<span class="price-tag text-white text-sm font-black px-3 py-1 rounded-lg">'
             f'{tool["price"]}<span class="text-[10px] font-normal opacity-70">{price_suffix_html}</span></span>'
         )
-        if tool.get('originalPrice') and tool['originalPrice'] != tool.get('price'):
+        if discount is not None:
             price_html += (
                 f'<span class="text-zinc-600 text-xs line-through">{tool["originalPrice"]}</span>'
             )
-        if discount and discount > 0:
             price_html += (
                 f'<span class="discount-tag text-[10px] font-bold px-2 py-0.5 rounded">-{discount}%</span>'
             )

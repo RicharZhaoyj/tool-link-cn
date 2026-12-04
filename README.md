@@ -54,3 +54,9 @@ npx vercel dev
 ## License
 
 MIT
+
+### 价格对比
+
+仅在同一套餐、币种、计费口径和适用条件下，且能从公开来源核实这两档价格时，才在 `update.py` 的对应条目添加 `priceComparison`。记录 `plan`、`billingBasis`、`eligibility`、`sourceUrl`（HTTPS），以及与该条目的 `price`、`originalPrice` 完全一致的 `currentPrice`、`referencePrice`（美元）。修改价格后要重新核验并更新这条记录。免费档和无法核实的历史参考价不显示划线价或折扣；不要在手写分类页添加未经核实的折扣。
+
+本地回归：`python -m unittest discover -s tests`（安装 Node.js 时也会验证筛选网格）。
