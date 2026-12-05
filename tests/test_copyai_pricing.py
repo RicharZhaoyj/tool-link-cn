@@ -11,7 +11,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import build_static
+from pricing import verified_discount
 import build_tool_pages
 
 
@@ -36,7 +36,7 @@ class CopyAiPricing(unittest.TestCase):
         self.assertEqual(self.tool["originalPrice"], "")
         for value in ("$29", "$288", "5席位", "2026-10-21", "并非终身买断"):
             self.assertIn(value, self.tool["pricingNote"])
-        self.assertIsNone(build_static.get_discount(self.tool["price"], self.tool["originalPrice"]))
+        self.assertIsNone(verified_discount(self.tool))
 
     def test_home_live_and_noscript_cards(self):
         self.assertNotIn("$36", self.home)

@@ -165,13 +165,16 @@
         "id": "CUR-023",
         "tag": "AI视频",
         "title": "HeyGen",
-        "desc": "AI 数字人视频生成，口型同步精准，100+ 语音可选，支持照片说话功能",
+        "desc": "AI 数字人视频生成工具。Creator 月付 $29/月；年付 $288/年，折合 $24/月。",
         "price": "$24",
-        "originalPrice": "$120",
-        "url": "https://www.heygen.com/",
+        "originalPrice": "",
+        "url": "https://www.heygen.com/pricing",
         "category_en": "Video",
         "is_ai": true,
-        "source": "curated"
+        "source": "curated",
+        "priceSuffix": "/月（年付）",
+        "pricingModel": "订阅",
+        "pricingNote": "Creator 月付 $29/月；年付 $288/年，折合 $24/月。两者均为订阅，并非终身买断。价格以 HeyGen 官网为准。"
     },
     {
         "id": "CUR-024",
