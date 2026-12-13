@@ -157,7 +157,8 @@ def build_html(tool, all_tools, affiliate_links):
     discount = calc_discount(price, original)
 
     if pricing_model == "订阅":
-        seo_title = f"{title} 价格与功能 {price}{price_suffix} | Link.cn"
+        price_in_title = f" {price}{price_suffix}" if price else ""
+        seo_title = f"{title} 价格与功能{price_in_title} | Link.cn"
         subscription_summary = pricing_note.rstrip("。；; ") or f"官方当前起价 {price}{price_suffix}；价格与试用政策以官网为准"
         seo_desc = f"{desc}。{subscription_summary}。价格可能随官方调整。Link.cn AI工具导航。"
         seo_keywords = f"{title},订阅,免费版,{tag},AI工具,Link.cn"
@@ -294,10 +295,11 @@ def build_html(tool, all_tools, affiliate_links):
     offers_price = parse_price(price)
     offers_json = ""
     if offers_price is not None:
-        offers_json = f'''"offers": {{"@type": "Offer", "price": "{offers_price}", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}'''
+        offers_json = f'''"offers": {{"@type": "Offer", "price": "{offers_price}", "priceCurrency": "USD"}}'''
     elif price == "$0":
-        offers_json = f'''"offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}'''
+        offers_json = f'''"offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD"}}'''
 
+    offer_suffix = ",\n      " + offers_json if offers_json else ""
     software_ld = f'''{{
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -305,8 +307,7 @@ def build_html(tool, all_tools, affiliate_links):
       "description": {esc_json(desc)},
       "applicationCategory": {esc_json(cat_en or tag or "AI Tool")},
       "operatingSystem": "Web",
-      "url": {esc_json(url)},
-      "offers": {{"@type": "Offer", "price": "{offers_price if offers_price is not None else 0}", "priceCurrency": "USD"}}
+      "url": {esc_json(url)}{offer_suffix}
     }}'''
 
     # JSON-LD: BreadcrumbList
@@ -444,7 +445,7 @@ def build_html(tool, all_tools, affiliate_links):
                     <span class="text-xs font-mono text-zinc-500 uppercase tracking-widest">{esc(pricing_label)}</span>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
-                    {price_display if price_display else '<span class="text-zinc-400">价格信息更新中</span>'}
+                    {price_display if price_display else '<span class="text-zinc-400">价格见官网</span>'}
                 </div>
                 {f'<p class="text-xs text-zinc-500 mt-3">{esc(pricing_note)}</p>' if pricing_model == '订阅' and pricing_note else f'<p class="text-xs text-zinc-500 mt-3">{esc(pricing_fallback_note)}</p>'}
             </div>

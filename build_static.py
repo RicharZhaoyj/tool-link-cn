@@ -135,7 +135,7 @@ def build_item_list_schema(tools):
                 'applicationCategory': tool.get('tag', ''),
                 'operatingSystem': 'Web',
                 'url': tool['url'],
-                'offers': offer,
+                **({'offers': offer} if offer else {}),
             },
         })
     return json.dumps({
