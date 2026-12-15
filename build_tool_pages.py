@@ -186,6 +186,18 @@ def build_html(tool, all_tools, affiliate_links):
     related = get_related_tools(tool, all_tools)
 
     # 价格展示
+    # Editorial sample and plan boundary are specific to the tested tool.
+    gamma_buying_guide = """            <section aria-labelledby="gamma-buying-guide" class="mb-8 p-5 rounded-2xl bg-blue-500/5 border border-blue-500/20 text-sm leading-relaxed">
+                <h2 id="gamma-buying-guide" class="text-lg font-bold mb-3">Gamma 免费版够用吗？什么时候才值得升级？</h2>
+                <ul class="list-disc pl-5 space-y-2 text-zinc-300">
+                    <li><strong>只要能改字、表格和封面：先用免费版。</strong>我们用三页中文周报实测，导出的 PPTX 可分别修改标题、表格单元格和封面图，保存后重新读取，改动仍在。</li>
+                    <li><strong>客户稿不能带 Gamma 标记：再考虑 Plus。</strong>免费导出会带标记，官方把去除品牌标记列为 Plus 功能。付费不是导出 PPTX 的前提。</li>
+                    <li><strong>交付前先自己核对版式。</strong>本次没在 Windows 版 PowerPoint 逐页核对中文字体、换行和裁切。</li>
+                </ul>
+                <p class="mt-4 text-zinc-300">方案核对：2026-12-15。付费金额和年付总价以 <a href="https://gamma.app/pricing" class="underline text-blue-400">Gamma 官方价格页</a> 当时显示为准。</p>
+                <p class="mt-2"><a href="https://tools.link.cn/blog/gamma-free-pptx-export-test" class="underline text-blue-400">看三页中文周报的 PPTX 实测 →</a></p>
+            </section>""" if tool["id"] == "CUR-111" else ""
+
     price_display = ""
     if price:
         price_display = f'<span class="price-tag text-white text-lg font-black px-4 py-2 rounded-xl">{esc(price)}<span class="text-xs font-normal opacity-70 ml-1">{esc(price_suffix)}</span></span>'
@@ -450,7 +462,7 @@ def build_html(tool, all_tools, affiliate_links):
                 {f'<p class="text-xs text-zinc-500 mt-3">{esc(pricing_note)}</p>' if pricing_model == '订阅' and pricing_note else f'<p class="text-xs text-zinc-500 mt-3">{esc(pricing_fallback_note)}</p>'}
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3">
+{gamma_buying_guide + chr(10) + chr(10) if gamma_buying_guide else ""}            <div class="flex flex-col sm:flex-row gap-3">
                 <a href="{esc(cta_url)}" target="_blank" rel="nofollow noopener" data-growth-event="{growth_event}" data-monetization="{affiliate_status}" data-tool-id="{esc(tool['id'])}" data-tool-name="{esc(title)}" data-placement="detail" class="flex-1 py-4 bg-white text-black text-center text-sm font-black rounded-2xl hover:bg-blue-600 hover:text-white transition-all active:scale-95">
                     {cta_label}
                 </a>
