@@ -26,6 +26,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "guides/video-team-cost.js",
+      "use": "@vercel/static"
+    },
+    {
       "src": "guides/*.html",
       "use": "@vercel/static"
     },
