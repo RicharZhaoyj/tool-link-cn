@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3 人影片剪輯團隊：一年要花多少？｜Link.cn</title>
-<meta name="description" content="比較 3 人影片剪輯團隊的官方席位成本，分開查看自動中文字幕與無浮水印匯出。">
+<title>3 人视频剪辑团队：一年要花多少钱？｜Link.cn</title>
+<meta name="description" content="对比 3 人视频剪辑团队的官方席位成本，分别查看自动中文字幕和无水印导出支持情况。">
 <link rel="canonical" href="https://tool.link.cn/guides/video-team-cost.html">
 <style>
 :root{color-scheme:dark;--bg:#050505;--panel:#141416;--ink:#fafafa;--muted:#bfc0c9;--line:#393a44;--link:#a4c6ff;--good:#a8ebc6;--warn:#ffcf84}
@@ -13,54 +13,54 @@
 <script src="video-team-cost.js" defer></script>
 </head>
 <body>
-<nav aria-label="導覽"><a href="../index.html">Link.cn 工具價格</a> ／ <a href="../category/video.html">影片工具</a></nav>
+<nav aria-label="导航"><a href="../index.html">Link.cn 工具价格</a> ／ <a href="../category/video.html">视频工具</a></nav>
 <main>
-<p class="badge">小團隊採購試算</p>
-<h1>3 人剪片，一年要花多少？</h1>
-<p class="lede">按需要剪輯的付費席位計算，不把個人方案直接乘上人數。把自動從中文語音生成字幕和無浮水印匯出分開看。</p>
+<p class="badge">小团队采购试算</p>
+<h1>3 人视频剪辑团队，一年要花多少钱？</h1>
+<p class="lede">按实际需要的付费剪辑席位计算，不用个人套餐价直接乘以人数。自动生成中文字幕和无水印导出，分开核对。</p>
 <form id="calculator" class="panel" aria-describedby="limits">
- <fieldset><legend>你的團隊</legend>
+ <fieldset><legend>你的团队</legend>
  <div class="controls">
-  <label class="control" for="seats">剪輯席位<select id="seats" name="seats"><option value="1">1 人</option><option value="2">2 人</option><option value="3" selected>3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option><option value="9">9 人</option><option value="10">10 人</option></select></label>
-  <label class="check" for="captions"><input type="checkbox" id="captions" name="captions" checked>需要自動中文字幕</label>
-  <label class="check" for="watermark"><input type="checkbox" id="watermark" name="watermark" checked>需要無浮水印匯出</label>
+  <label class="control" for="seats">剪辑席位<select id="seats" name="seats"><option value="1">1 人</option><option value="2">2 人</option><option value="3" selected>3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option><option value="9">9 人</option><option value="10">10 人</option></select></label>
+  <label class="check" for="captions"><input type="checkbox" id="captions" name="captions" checked>需要自动中文字幕</label>
+  <label class="check" for="watermark"><input type="checkbox" id="watermark" name="watermark" checked>需要无水印导出</label>
  </div>
  </fieldset>
- <p id="limits" class="small">按 USD 美元公開價格估算，不換算台幣，不含稅、用量加購、匯差或其他費用。Adobe 採美國頁面，其他廠商以其公開美元頁為準。台灣是否可購買同方案、價格、幣別及付款條件請以實際結帳為準。</p>
+ <p id="limits" class="small">按公开美元价格估算，不换算为本地货币，不含税费、用量加购、汇差或其他费用。Adobe 采用美国站报价，其他厂商采用其公开美元报价。你所在地区是否可买同一方案，以及实际价格、结算币种和付款条件，以结账页为准。</p>
 </form>
-<noscript><p class="small">JavaScript 關閉時顯示預設 3 席及兩項需求；開啟後可更改設定。</p></noscript>
+<noscript><p class="small">关闭 JavaScript 时显示默认的 3 个席位及两项要求；开启后可更改设置。</p></noscript>
 <section aria-labelledby="results-title">
-<h2 id="results-title">3 席方案對照</h2>
-<p class="small" id="summary" role="status" aria-atomic="true">3 席，需自動中文字幕及無浮水印。能估成本不等於符合需求。</p>
+<h2 id="results-title">3 个席位的方案对比</h2>
+<p class="small" id="summary" role="status" aria-atomic="true">3 个席位，需自动中文字幕和无水印。能算出成本，不代表满足需求。</p>
 <div class="cards">
 <article class="card">
 <h3>Adobe Premiere for teams</h3>
 <p id="adobe-cost" class="money">US$1,367.64／年</p>
-<p class="small">US$37.99／席／月，美國年約、按月付款。</p>
-<p id="adobe-status" class="status" data-kind="unknown">需核對一般匯出是否無浮水印</p>
-<p>Adobe 列有國語（繁體中文）、普通話（簡體中文）及粵語（繁體）轉錄。未找到此桌面團隊方案明確的無浮水印承諾，建議用自己的素材試匯出。</p>
-<ul class="sources small"><li><a href="https://www.adobe.com/creativecloud/business/teams/premiere-pro.html">Adobe 美國團隊定價</a></li><li><a href="https://helpx.adobe.com/tw/premiere/desktop/add-text-images/insert-captions/languages-supported-by-speech-to-text.html">Adobe 台灣：語音轉文字語言</a></li></ul>
+<p class="small">US$37.99／席／月，美国站按年签约、按月付款。</p>
+<p id="adobe-status" class="status" data-kind="unknown">需核实常规导出是否无水印</p>
+<p>Adobe 列出了国语（繁体中文）、普通话（简体中文）和粤语（繁体）转录。尚未找到该桌面团队方案明确承诺无水印，建议先用自己的素材试导出。</p>
+<ul class="sources small"><li><a href="https://www.adobe.com/creativecloud/business/teams/premiere-pro.html">Adobe 美国团队定价</a></li><li><a href="https://helpx.adobe.com/tw/premiere/desktop/add-text-images/insert-captions/languages-supported-by-speech-to-text.html">Adobe 台湾：语音转文字支持语言</a></li></ul>
 </article>
 <article class="card">
 <h3>Descript Creator</h3>
 <p id="descript-cost" class="money">US$864.00／年</p>
-<p class="small">US$24／席／月，按年計價；最多 3 位付費編輯。</p>
-<p id="descript-status" class="status" data-kind="no">不符合：官方自動轉錄語言未列中文</p>
-<p>官方列出可無浮水印匯出。字幕翻譯支援中文，不等於能從中文語音自動轉錄。</p>
-<ul class="sources small"><li><a href="https://www.descript.com/pricing">Descript 方案、匯出與語言對照</a></li></ul>
+<p class="small">US$24／席／月，按年计价；最多 3 位付费编辑。</p>
+<p id="descript-status" class="status" data-kind="no">不符合：官方自动转录语言未列出中文</p>
+<p>官方列出支持无水印导出。支持将字幕翻译成中文，不等于能自动转录中文语音。</p>
+<ul class="sources small"><li><a href="https://www.descript.com/pricing">Descript 方案、导出与语言对照</a></li></ul>
 </article>
 <article class="card">
-<h3>VEED 付費方案</h3>
-<p id="veed-cost" class="money">不估價</p>
-<p class="small">付費方案按席計費；未取得同一市場可核對的年繳單價，請先查看結帳報價。</p>
-<p id="veed-status" class="status" data-kind="meets">符合已選功能條件；價格待核對</p>
-<p>官方列有台灣繁體中文自動字幕；付費 Lite、Pro 及 Enterprise 可無浮水印匯出。另需核對字幕用量。</p>
-<ul class="sources small"><li><a href="https://www.veed.io/pricing">VEED 官方方案</a> · <a href="https://support.veed.io/en/articles/8517339-how-collaborator-charges-are-calculated">席位計費</a></li><li><a href="https://support.veed.io/en/articles/6971225-languages-we-support-for-subtitle-generation-and-translation">字幕語言</a> · <a href="https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them">浮水印說明</a></li></ul>
+<h3>VEED 付费方案</h3>
+<p id="veed-cost" class="money">不估价</p>
+<p class="small">付费方案按席位计费；尚未核实同一市场的年付单价，请先查看结账报价。</p>
+<p id="veed-status" class="status" data-kind="meets">符合所选功能要求；价格待核实</p>
+<p>官方列出支持台湾繁体中文自动字幕；付费 Lite、Pro 和 Enterprise 方案可无水印导出。字幕用量需另行核实。</p>
+<ul class="sources small"><li><a href="https://www.veed.io/pricing">VEED 官方方案</a> · <a href="https://support.veed.io/en/articles/8517339-how-collaborator-charges-are-calculated">席位计费</a></li><li><a href="https://support.veed.io/en/articles/6971225-languages-we-support-for-subtitle-generation-and-translation">字幕语言</a> · <a href="https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them">水印说明</a></li></ul>
 </article>
 </div>
 </section>
-<p class="end small">中文轉錄與中文翻譯是兩回事。採購前用 30 秒真實的中文素材試剪，核對繁體字、專有名詞與無浮水印匯出。查核日期：<time datetime="2026-12-16">2026-12-16</time>。</p>
-<footer class="small"><a href="../category/video.html">返回影片工具分類</a> · 本頁不售賣方案或收集輸入；價格為參考試算。</footer>
+<p class="end small">中文转录和中文翻译是两回事。购买前用 30 秒真实中文素材试剪，核对字幕字形、专有名词和导出水印。价格核查日期：<time datetime="2026-12-16">2026-12-16</time>。</p>
+<footer class="small"><a href="../category/video.html">返回视频工具分类</a> · 本页不销售方案，也不收集输入内容；试算价格仅供参考。</footer>
 </main>
 </body>
 </html>
